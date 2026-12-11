@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#04070a" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="description"
+      content="Arcadia is an interactive astronomical atlas for exploring worlds, stars, galaxies, and the large-scale structure of the observable Universe."
+    />
+    <meta property="og:title" content="ARCADIA — Astronomical Atlas" />
+    <meta
+      property="og:description"
+      content="Explore worlds, stars, galaxies, and cosmic structure in quiet scale — grounded in verifiable astronomical references."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      if (!window.location.hash || window.location.hash === '#home' || window.location.hash === '#journey/scale') {
+        const earthPreload = document.createElement('link')
+        earthPreload.rel = 'preload'
+        earthPreload.as = 'image'
+        earthPreload.href = '/earth-blue-marble.jpg'
+        earthPreload.crossOrigin = 'anonymous'
+        document.head.appendChild(earthPreload)
+      }
+    </script>
+    <title>ARCADIA — Our place in infinity</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
