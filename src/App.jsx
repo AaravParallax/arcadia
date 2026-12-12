@@ -4,12 +4,13 @@ import HomePage from './components/HomePage.jsx'
 import SearchDialog from './components/SearchDialog.jsx'
 import './App.css'
 
+const loadJourneyPage = () => import('./components/JourneyMode.jsx')
 const SceneCanvas = lazy(() => import('./components/SceneCanvas.jsx'))
-const JourneyPage = lazy(() => import('./components/JourneyMode.jsx'))
+const JourneyPage = lazy(loadJourneyPage)
 
 function SceneView(props) {
   return (
-    <Suspense fallback={<div className="scene-loading" role="status">Preparing observatory…</div>}>
+    <Suspense fallback={<div className="scene-loading scene-loading--quiet" aria-hidden="true" />}>
       <SceneCanvas {...props} />
     </Suspense>
   )
@@ -27,8 +28,12 @@ function routeFromHash() {
 }
 
 function Link({ to, children, className, ...props }) {
+  const warmJourney = to.startsWith('journey')
+    ? { onMouseEnter: loadJourneyPage, onFocus: loadJourneyPage, onTouchStart: loadJourneyPage }
+    : undefined
+
   return (
-    <a href={`#${to}`} className={className} {...props}>
+    <a href={`#${to}`} className={className} {...warmJourney} {...props}>
       {children}
     </a>
   )
@@ -343,7 +348,7 @@ export default function App() {
       {route.page === 'subject' && <SubjectPage id={route.id} />}
       {route.page === 'journey-index' && <JourneyIndex />}
       {route.page === 'journey' && (
-        <Suspense fallback={<main id="main-content" className="scene-loading page-shell" role="status">Preparing journey…</main>}>
+        <Suspense fallback={<main id="main-content" className="scene-loading scene-loading--quiet page-shell" aria-busy="true" />}>
           <JourneyPage journeyId={route.journeyId} Link={Link} />
         </Suspense>
       )}
