@@ -360,7 +360,7 @@ export default function App() {
         <div className="footer-brand">
           <ArcadiaMark />
           <span>ARCADIA</span>
-          <span className="footer-credit">Made by <strong>Aarav Rathod</strong></span>
+          <span className="footer-credit">Made by <strong>Aarav R.</strong></span>
         </div>
         <span className="footer-note">Sources cited per subject</span>
         <nav className="footer-links" aria-label="Footer navigation">
