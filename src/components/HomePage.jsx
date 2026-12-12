@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 function SceneView(props) {
   return (
-    <Suspense fallback={<div className="scene-loading" role="status">Preparing observatory…</div>}>
+    <Suspense fallback={<div className="scene-loading scene-loading--quiet" aria-hidden="true" />}>
       <SceneCanvas {...props} />
     </Suspense>
   )
