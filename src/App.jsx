@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { atlasSubjects, domains, journeys, subjectById } from './data/atlas.js'
 import HomePage from './components/HomePage.jsx'
+import PrivacyPolicy from './components/PrivacyPolicy.jsx'
 import SearchDialog from './components/SearchDialog.jsx'
 import './App.css'
 
@@ -18,6 +19,7 @@ function SceneView(props) {
 
 function routeFromHash() {
   const value = window.location.hash.slice(1)
+  if (value === 'privacy') return { page: 'privacy' }
   if (value.startsWith('subject/')) return { page: 'subject', id: value.slice(8) }
   if (value === 'journey') return { page: 'journey-index' }
   if (value.startsWith('journey/')) return { page: 'journey', journeyId: value.slice(8) }
@@ -344,6 +346,7 @@ export default function App() {
       <Header route={route} onSearch={() => setSearchOpen(true)} />
 
       {route.page === 'home' && <HomePage Link={Link} />}
+      {route.page === 'privacy' && <PrivacyPolicy />}
       {route.page === 'explore' && <Directory domainId={route.domain} />}
       {route.page === 'subject' && <SubjectPage id={route.id} />}
       {route.page === 'journey-index' && <JourneyIndex />}
@@ -357,12 +360,13 @@ export default function App() {
         <div className="footer-brand">
           <ArcadiaMark />
           <span>ARCADIA</span>
-          <span className="footer-credit">MADE BY AARAV RATHOD</span>
+          <span className="footer-credit">Made by <strong>Aarav Rathod</strong></span>
         </div>
         <span className="footer-note">Sources cited per subject</span>
         <nav className="footer-links" aria-label="Footer navigation">
           <Link to="journey">Journey</Link>
           <Link to="explore">Atlas</Link>
+          <Link to="privacy">Privacy</Link>
           <button type="button" onClick={() => setSearchOpen(true)}>
             Search
           </button>
