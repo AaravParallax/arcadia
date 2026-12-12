@@ -344,7 +344,8 @@ kbd {
   max-width: 10ch;
   font-size: clamp(60px, 7.6vw, 120px);
   line-height: 0.92;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
+  font-variant-ligatures: none;
   text-shadow: 0 4px 32px rgba(4, 7, 10, 0.85);
 }
 
